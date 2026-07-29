@@ -1,0 +1,158 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #1a1a1a;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.page-step {
+  background-color: #2a2a2a;
+  padding: 30px;
+  border-radius: 12px;
+  display: inline-block;
+  min-width: 320px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.name-input {
+  width: 80%;
+  padding: 12px;
+  font-size: 1.1rem;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background-color: #333;
+  color: white;
+  text-align: center;
+}
+
+.action-btn {
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.action-btn:hover {
+  background-color: #45a049;
+}
+
+.manual-score-btn {
+  padding: 10px 18px;
+  font-size: 1rem;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+  width: 90%;
+}
+
+.manual-score-btn:hover {
+  background-color: #1e88e5;
+}
+
+.manual-score-btn:active {
+  transform: scale(0.96);
+}
+
+.reset-btn {
+  padding: 12px 24px;
+  font-size: 1rem;
+  background-color: #e53935;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.reset-btn:hover {
+  background-color: #c62828;
+}
+
+.scoreboard-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.player-card {
+  background-color: #333;
+  padding: 20px;
+  border-radius: 12px;
+  width: 250px;
+}
+
+.score {
+  font-size: 5rem;
+  font-weight: bold;
+  margin: 15px 0;
+  color: #4CAF50;
+}
+
+.instruction {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.status-badge {
+  margin-top: 25px;
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #ff9800;
+  color: black;
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+/* VICTORY PAGE STYLING */
+.victory-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.crown {
+  font-size: 5rem;
+  margin-bottom: -10px;
+  animation: bounce 1s infinite alternate;
+}
+
+.winner-text {
+  font-size: 3rem;
+  color: #FFD700;
+  margin: 0;
+}
+
+.position-text {
+  font-size: 1.5rem;
+  color: #4CAF50;
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+
+.hidden {
+  display: none !important;
+}

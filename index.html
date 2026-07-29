@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Football Scoreboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #1a1a1a; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    
+    .container { 
+      background-color: #262626; 
+      padding: 2.8rem; 
+      border-radius: 14px; 
+      width: 100%; 
+      max-width: 520px; 
+      text-align: center; 
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5); 
+    }
+
+    .container.wide {
+      max-width: 700px;
+      padding: 3rem;
+    }
+    
+    h1 { margin-bottom: 1.5rem; font-size: 2.1rem; font-weight: 600; }
+    h2 { font-size: 1.4rem; margin-bottom: 0.5rem; font-weight: 600; }
+    
+    .timer-header { font-size: 3.8rem; font-weight: bold; color: #ffeb3b; margin-bottom: 1rem; font-family: monospace; }
+    
+    input[type="text"], input[type="number"] {
+      width: 100%; 
+      padding: 14px; 
+      margin-bottom: 1rem; 
+      border-radius: 8px; 
+      border: 1px solid #3d3d3d; 
+      background: #333333; 
+      color: #fff; 
+      font-size: 1.1rem; 
+      text-align: center;
+      outline: none;
+    }
+    input::placeholder { color: #888; }
+    
+    .btn { 
+      background-color: #0088cc; 
+      color: white; 
+      padding: 14px; 
+      border: none; 
+      border-radius: 8px; 
+      font-size: 1.1rem; 
+      cursor: pointer; 
+      transition: background 0.2s; 
+      font-weight: 600; 
+      width: 100%; 
+      margin-top: 8px; 
+    }
+    .btn:hover { background-color: #006699; }
+    
+    .btn-secondary { background-color: #444; }
+    .btn-secondary:hover { background-color: #333; }
+    
+    .btn-action {
+      background-color: #1e88e5;
+      padding: 12px;
+      font-size: 1.05rem;
+      border-radius: 8px;
+    }
+    .btn-action:hover { background-color: #1565c0; }
+
+    .btn-danger { 
+      background-color: #e53935; 
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 1.05rem;
+      margin-top: 15px;
+    }
+    .btn-danger:hover { background-color: #c62828; }
+
+    .scoreboard { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 1.2rem; }
+    .card { background-color: #333333; padding: 1.8rem; border-radius: 12px; flex: 1; display: flex; flex-direction: column; align-items: center; }
+    .score { font-size: 5rem; font-weight: bold; color: #4caf50; margin: 10px 0; }
+    
+    .badge { 
+      background-color: #ff9800; 
+      color: #000; 
+      padding: 8px 20px; 
+      border-radius: 20px; 
+      font-weight: bold; 
+      font-size: 1rem;
+      display: inline-block; 
+      margin-top: 10px;
+    }
+
+    .match-info-summary {
+      color: #bbb;
+      font-size: 0.95rem;
+      margin-top: 8px;
+      margin-bottom: 15px;
+    }
+
+    .action-btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .countdown-display { font-size: 8rem; font-weight: bold; color: #ff5722; margin: 15px 0; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="main-container">
+
+    <div id="page-1">
+      <h1>Enter Striker Name</h1>
+      <input type="text" id="striker-name" placeholder="Striker Name" autofocus />
+      <button class="btn" id="btn-to-step2">Next</button>
+    </div>
+
+    <div id="page-2" class="hidden">
+      <h1>Enter Goalkeeper Name</h1>
+      <input type="text" id="keeper-name" placeholder="Goalkeeper Name" />
+      <button class="btn" id="btn-to-step3">Next</button>
+      <button class="btn btn-secondary" id="btn-back-to-1">⬅ Back</button>
+    </div>
+
+    <div id="page-target-score" class="hidden">
+      <h1>Set Target Winning Score</h1>
+      <p style="color: #aaa; font-size: 0.95rem; margin-top:-10px; margin-bottom: 15px;">(Must be 10 or higher)</p>
+      <input type="number" id="target-score-input" value="10" min="10" />
+      <button class="btn" id="btn-to-timer">Next</button>
+      <button class="btn btn-secondary" id="btn-no-limit">No Limit</button>
+      <button class="btn btn-secondary" id="btn-back-to-2">⬅ Back</button>
+    </div>
+
+    <div id="page-timer-setup" class="hidden">
+      <h1>Set Match Timer</h1>
+      <p style="color: #aaa; font-size: 0.95rem; margin-top:-10px; margin-bottom: 15px;">(In Minutes, Max 15)</p>
+      <input type="number" id="timer-input" value="10" min="1" max="15" />
+      <button class="btn" id="btn-to-countdown">Next</button>
+      <button class="btn btn-secondary" id="btn-no-timer">No Timer</button>
+      <button class="btn btn-secondary" id="btn-back-to-target">⬅ Back</button>
+    </div>
+
+    <div id="page-countdown-setup" class="hidden">
+      <h1>Set Countdown</h1>
+      <p style="color: #aaa; font-size: 0.95rem; margin-top:-10px; margin-bottom: 15px;">(In Seconds, Max 20)</p>
+      <input type="number" id="countdown-input" value="5" min="1" max="20" />
+      <button class="btn" id="start-match-btn">Start Match ⚽</button>
+      <button class="btn btn-secondary" id="btn-no-countdown">No Countdown</button>
+      <button class="btn btn-secondary" id="btn-back-to-timer">⬅ Back</button>
+    </div>
+
+    <div id="page-countdown-active" class="hidden">
+      <h2>Match Starting In...</h2>
+      <div id="countdown-number" class="countdown-display">5</div>
+    </div>
+
+    <div id="page-3" class="hidden">
+      <div id="timer-display" class="timer-header hidden">10:00</div>
+
+      <div class="scoreboard">
+        <div class="card">
+          <h2 id="striker-display-title">Striker</h2>
+          <div class="score" id="striker-score">0</div>
+          <p style="color:#aaa; font-size: 0.85rem; margin-bottom: 12px;">Say "Goal" or click below</p>
+          <button class="btn btn-action" id="manual-goal-btn">+1 Goal ⚽</button>
+        </div>
+
+        <div class="card">
+          <h2 id="keeper-display-title">Goalkeeper</h2>
+          <div class="score" id="keeper-score">0</div>
+          <p style="color:#aaa; font-size: 0.85rem; margin-bottom: 12px;">Say "Save" or click below</p>
+          <button class="btn btn-action" id="manual-save-btn">+1 Save 🧤</button>
+        </div>
+      </div>
+
+      <div class="badge" id="status-badge">Match Active</div>
+      <div class="match-info-summary" id="match-info-summary">
+        Timer: 10 min | Countdown: 5s | Limit: First to 10
+      </div>
+
+      <div class="action-btn-group">
+        <button class="btn btn-secondary" id="btn-back-from-match">⬅ Back</button>
+        <button class="btn btn-danger" id="switch-positions-btn" style="margin-top:0;">🔄 Restart Match</button>
+      </div>
+    </div>
+
+    <div id="page-4" class="hidden">
+      <div id="winner-crown" style="font-size: 3.5rem; line-height: 1; margin-bottom: 5px;">👑</div>
+      <h1 id="winner-title" style="font-size: 2.8rem; color: #4caf50; margin-top: 0; margin-bottom: 10px;">Winner!</h1>
+      <h2 id="winner-position" style="color: #aaa; font-size: 1.5rem;">Position</h2>
+      <button class="btn" id="new-game-btn" style="margin-top:20px;">Play Again</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
